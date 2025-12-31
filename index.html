@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f051d;
+            --violet-main: #7c3aed;
+            --violet-glow: #a855f7;
+            --text-light: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #1e0b36 0%, #0f051d 100%);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Sparkle/Firework Elements */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Initial Screen Button */
+        #stage1 {
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .btn {
+            background: var(--violet-main);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 0 20px var(--violet-main);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px var(--violet-glow);
+        }
+
+        /* Pop-up Overlay (Stage 2) */
+        #popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 5, 29, 0.98);
+            display: none; /* Hidden initially */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+        }
+
+        /* Stage 3 Content */
+        #stage3 {
+            display: none; /* Hidden initially */
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 600px;
+            z-index: 50;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUpIn 1s forwards;
+        }
+
+        @keyframes fadeUpIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3D Heart */
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 180px;
+            margin-bottom: 50px;
+            transform-style: preserve-3d;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart {
+            background-color: var(--violet-main);
+            height: 120px; width: 120px;
+            position: relative;
+            transform: rotate(-45deg);
+            box-shadow: -10px 10px 50px var(--violet-glow);
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            background-color: var(--violet-main);
+            border-radius: 50%;
+            height: 120px; width: 120px;
+            position: absolute;
+        }
+        .heart::before { top: -60px; left: 0; }
+        .heart::after { left: 60px; top: 0; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(10deg); }
+            50% { transform: translateY(-20px) rotateX(-10deg); }
+        }
+
+        /* Message Box Styling */
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            backdrop-filter: blur(10px);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--violet-glow);
+            margin-bottom: 15px;
+        }
+
+        .hidden { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: Starting Button -->
+    <div id="stage1">
+        <button class="btn" onclick="triggerPopUp()">Click Here, My Love ❤️</button>
+    </div>
+
+    <!-- STAGE 2: Pop-up & Second Button -->
+    <div id="popup-overlay">
+        <h1 class="fade-up handwritten" style="font-size: 4rem;">Happy New Year,<br>My Love!</h1>
+        <p class="fade-up" style="margin-bottom: 30px; letter-spacing: 5px;">2 0 2 6</p>
+        <button class="btn fade-up" style="animation-delay: 0.5s;" onclick="revealFinalMessage()">Click for my message</button>
+    </div>
+
+    <!-- STAGE 3: Final 3D Heart and Message -->
+    <div id="stage3">
+        <div class="heart-container fade-up">
+            <div class="heart"></div>
+        </div>
+
+        <div class="message-box fade-up" style="animation-delay: 0.4s;">
+            <h2 class="handwritten">To My Life Partner,</h2>
+            <p>
+                As we start another year together, I want you to know how deeply I cherish you. 
+                Thank you for being my kindness, my strength, and my home. 
+                I promise to love you more with every passing second of 2026.
+            </p>
+            <p style="margin-top: 15px; font-weight: 700;">Forever Yours. ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Function for the first button
+        function triggerPopUp() {
+            // Hide Stage 1
+            document.getElementById('stage1').classList.add('hidden');
+            
+            // Show Pop-up Overlay
+            const overlay = document.getElementById('popup-overlay');
+            overlay.style.display = 'flex';
+
+            // Create a burst of sparkles
+            for(let i=0; i<50; i++) {
+                createSparkle(true); // Burst mode
+            }
+            
+            // Start background sparkles
+            setInterval(createSparkle, 200);
+        }
+
+        // 2. Function for the second button
+        function revealFinalMessage() {
+            // Hide Pop-up
+            document.getElementById('popup-overlay').classList.add('hidden');
+            
+            // Show Stage 3
+            const stage3 = document.getElementById('stage3');
+            stage3.style.display = 'flex';
+        }
+
+        // Sparkle Generator
+        function createSparkle(isBurst = false) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            const size = Math.random() * 5 + 2;
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            
+            // Position
+            if (isBurst) {
+                sparkle.style.left = '50%';
+                sparkle.style.top = '50%';
+                const destinationX = (Math.random() - 0.5) * 1000;
+                const destinationY = (Math.random() - 0.5) * 1000;
+                
+                sparkle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${destinationX}px, ${destinationY}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1500 + Math.random() * 1000,
+                    easing: 'ease-out'
+                });
+            } else {
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.animate([
+                    { transform: 'translateY(0) scale(1)', opacity: 0 },
+                    { opacity: 1, offset: 0.5 },
+                    { transform: 'translateY(-100px) scale(0)', opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 1000,
+                    iterations: 1
+                });
+            }
+
+            const colors = ['#ffffff', '#a855f7', '#d8b4fe', '#7c3aed'];
+            sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            sparkle.style.boxShadow = `0 0 10px ${sparkle.style.background}`;
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2500);
+        }
+
+        // Mouse Move 3D effect for the heart
+        document.addEventListener('mousemove', (e) => {
+            const heart = document.querySelector('.heart-container');
+            if (heart) {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 20;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+                heart.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            }
+        });
+    </script>
+</body>
+</html>
